@@ -1,0 +1,9 @@
+{
+  "dart": {
+    "command": "dart",
+    "args": ["language-server", "--client-id", "claude-code"],
+    "extensionToLanguage": { ".dart": "dart" },
+    "initializationOptions": { "onlyAnalyzeProjectsWithOpenFiles": true },
+    "startupTimeout": 60000
+  }
+}

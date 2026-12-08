@@ -1,0 +1,5 @@
+{
+  "name": "dart-lsp",
+  "description": "Dart analysis server for the LSP tool",
+  "version": "0.1.0"
+}

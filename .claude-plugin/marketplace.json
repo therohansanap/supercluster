@@ -1,0 +1,10 @@
+{
+  "name": "supercluster",
+  "owner": { "name": "Rohan Sanap" },
+  "plugins": [
+    {
+      "name": "dart-lsp",
+      "source": "./plugins/dart-lsp"
+    }
+  ]
+}
