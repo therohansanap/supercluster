@@ -1,5 +1,12 @@
 {
   "name": "dart-lsp",
   "description": "Dart analysis server for the LSP tool",
-  "version": "0.1.1"
+  "version": "0.1.1",
+  "author": {
+    "name": "Rohan Sanap",
+    "url": "https://github.com/therohansanap"
+  },
+  "homepage": "https://github.com/therohansanap/supercluster/tree/main/plugins/dart-lsp",
+  "repository": "https://github.com/therohansanap/supercluster",
+  "license": "MIT"
 }
