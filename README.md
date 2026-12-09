@@ -132,7 +132,7 @@ The plugin ships this `.lsp.json`:
     "args": ["language-server", "--client-id", "claude-code"],
     "extensionToLanguage": { ".dart": "dart" },
     "initializationOptions": { "onlyAnalyzeProjectsWithOpenFiles": true },
-    "startupTimeout": 60000
+    "startupTimeout": 300000
   }
 }
 ```
@@ -140,7 +140,7 @@ The plugin ships this `.lsp.json`:
 - **`command` and `args`** start the analysis server in LSP mode. `--client-id` tells the server which client it is talking to.
 - **`extensionToLanguage`** sends `.dart` files to this server as language `dart`.
 - **`onlyAnalyzeProjectsWithOpenFiles: true`** makes the server ignore workspace folders and analyze only the projects of the files Claude has touched. For each such file, the server finds its project root and analyzes that whole project; a file with no `pubspec.yaml` above it is analyzed on its own. The [Dart analysis server docs](https://github.com/dart-lang/sdk/blob/main/pkg/analysis_server/tool/lsp_spec/README.md) say this "allows opening large folders without causing them to be completely analyzed", which matters in monorepos. The flip side is that a workspace-wide lookup such as `workspaceSymbol` may miss projects that haven't had a file opened yet.
-- **`startupTimeout: 60000`**: if the server hasn't answered the initialize request within 60 seconds, Claude Code stops it and retries on the next request, up to three times by default ([`lspServers` reference](https://code.claude.com/docs/en/plugins/manifest-reference.md#lspservers)). If the server is slow to start on your project, the docs recommend leaving `startupTimeout` unset and raising `requestTimeout` instead ([Configure a slow language server](https://code.claude.com/docs/en/plugins/components.md#configure-a-slow-language-server)).
+- **`startupTimeout: 300000`**: if the server hasn't answered the initialize request within 5 minutes, Claude Code stops it and retries on the next request, up to three times by default ([`lspServers` reference](https://code.claude.com/docs/en/plugins/manifest-reference.md#lspservers)). 5 minutes leaves room for a first analysis of a large project. If the server needs even longer, the docs recommend leaving `startupTimeout` unset and raising `requestTimeout` instead ([Configure a slow language server](https://code.claude.com/docs/en/plugins/components.md#configure-a-slow-language-server)).
 
 ### Troubleshooting
 
